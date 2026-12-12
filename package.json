@@ -1,0 +1,31 @@
+{
+  "name": "wellora-ai",
+  "version": "1.0.0",
+  "description": "WelloraAI — Confidential Mental Wellness Support Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "dev:watch": "nodemon --watch server.js --watch db-config.js --watch api --ext js,json server.js",
+    "dev:full": "concurrently \"npm run dev\" \"npm run browser-sync\"",
+    "browser-sync": "browser-sync start --config bs-config.js",
+    "vercel-build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.3.1",
+    "express": "^4.18.2",
+    "mysql2": "^3.19.0",
+    "sql.js": "^1.14.1",
+    "sqlite3": "^5.1.7"
+  },
+  "engines": {
+    "node": ">=18.x"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelloraAI — Study Planner</title>
+    <meta name="description" content="Plan your study schedule with WelloraAI. Create tasks, use the Pomodoro timer, and track your progress.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="studyplanner.css">
+</head>
+
+<body class="studyplanner-page">
+
+    <!-- Navbar -->
+    <nav class="sp-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span style="font-size:1.3rem;">🧠</span>
+                <span class="logo-text">Wellora<span class="logo-accent">AI</span></span>
+            </a>
+            <div class="sp-nav-actions">
+                <a href="index.html" class="sp-nav-btn">🏠 <span class="hide-mobile">Home</span></a>
+                <a href="chatbot.html" class="sp-nav-btn">💬 <span class="hide-mobile">AI Chat</span></a>
+                <div class="sp-user-info" id="userInfo">
+                    <div class="sp-user-avatar" id="userAvatar"></div>
+                    <span class="sp-user-name" id="userName"></span>
+                </div>
+                <button class="sp-nav-btn" id="logoutBtn" title="Logout">🚪</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="sp-main">
+
+        <!-- Page Header -->
+        <div class="sp-header">
+            <h1>📅 Study Planner</h1>
+            <p>Plan your study schedule, stay organized, and boost your productivity.</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="sp-stats">
+            <div class="sp-stat-card">
+                <span class="sp-stat-icon">📋</span>
+                <span class="sp-stat-value" id="statTotal">0</span>
+                <span class="sp-stat-label">Total Tasks</span>
+            </div>
+            <div class="sp-stat-card">
+                <span class="sp-stat-icon">✅</span>
+                <span class="sp-stat-value" id="statCompleted">0</span>
+                <span class="sp-stat-label">Completed</span>
+            </div>
+            <div class="sp-stat-card">
+                <span class="sp-stat-icon">📆</span>
+                <span class="sp-stat-value" id="statToday">0</span>
+                <span class="sp-stat-label">Today's Tasks</span>
+            </div>
+            <div class="sp-stat-card">
+                <span class="sp-stat-icon">⏱️</span>
+                <span class="sp-stat-value" id="statHours">0h</span>
+                <span class="sp-stat-label">Study Hours</span>
+            </div>
+        </div>
+
+        <!-- Calendar Strip -->
+        <div class="sp-calendar-strip">
+            <button class="sp-cal-nav" id="calPrev">◀</button>
+            <div class="sp-cal-days" id="calDays"></div>
+            <button class="sp-cal-nav" id="calNext">▶</button>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="sp-content-grid">
+            <!-- Tasks Column -->
+            <div class="sp-tasks-section">
+                <div class="sp-tasks-header">
+                    <h2>📌 Tasks <span class="sp-task-count" id="taskCount">0</span></h2>
+                    <button class="sp-add-btn" id="addTaskBtn">+ Add Task</button>
+                </div>
+                <div class="sp-tasks-list" id="tasksList">
+                    <!-- Tasks rendered here by JS -->
+                </div>
+            </div>
+
+            <!-- Right Column: Pomodoro + Upcoming -->
+            <div>
+                <!-- Pomodoro Timer -->
+                <div class="sp-pomodoro">
+                    <h3>🍅 Pomodoro Timer</h3>
+                    <div class="sp-timer-presets">
+                        <button class="sp-preset-btn active" data-minutes="25">25 min</button>
+                        <button class="sp-preset-btn" data-minutes="45">45 min</button>
+                        <button class="sp-preset-btn" data-minutes="60">60 min</button>
+                    </div>
+                    <div class="sp-timer-circle" id="timerCircle">
+                        <span class="sp-timer-display" id="timerDisplay">25:00</span>
+                        <span class="sp-timer-label" id="timerLabel">Focus</span>
+                    </div>
+                    <div class="sp-timer-controls">
+                        <button class="sp-timer-btn primary" id="timerStartBtn">▶ Start</button>
+                        <button class="sp-timer-btn secondary" id="timerResetBtn">↻ Reset</button>
+                    </div>
+                    <div class="sp-sessions-count">
+                        Sessions today: <strong id="sessionCount">0</strong>
+                    </div>
+                </div>
+
+                <!-- Upcoming Tasks -->
+                <div class="sp-upcoming">
+                    <h3>📆 Upcoming Tasks</h3>
+                    <div id="upcomingList">
+                        <p style="font-size:0.8rem; color:var(--sp-text-secondary);">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Add/Edit Task Modal -->
+    <div class="sp-modal-overlay" id="taskModal">
+        <div class="sp-modal">
+            <div class="sp-modal-header">
+                <h3 id="modalTitle">Add New Task</h3>
+                <button class="sp-modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="sp-modal-body">
+                <input type="hidden" id="editTaskId">
+                <div class="sp-form-group">
+                    <label for="taskTitle">Task Title *</label>
+                    <input type="text" id="taskTitle" class="sp-form-input" placeholder="e.g. Revise Chapter 5">
+                </div>
+                <div class="sp-form-row">
+                    <div class="sp-form-group">
+                        <label for="taskSubject">Subject</label>
+                        <input type="text" id="taskSubject" class="sp-form-input" placeholder="e.g. Mathematics">
+                    </div>
+                    <div class="sp-form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority" class="sp-form-select">
+                            <option value="low">🟢 Low</option>
+                            <option value="medium" selected>🟡 Medium</option>
+                            <option value="high">🔴 High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="sp-form-group">
+                    <label for="taskDate">Date *</label>
+                    <input type="date" id="taskDate" class="sp-form-input">
+                </div>
+                <div class="sp-form-row">
+                    <div class="sp-form-group">
+                        <label for="taskStartTime">Start Time</label>
+                        <input type="time" id="taskStartTime" class="sp-form-input">
+                    </div>
+                    <div class="sp-form-group">
+                        <label for="taskEndTime">End Time</label>
+                        <input type="time" id="taskEndTime" class="sp-form-input">
+                    </div>
+                </div>
+                <div class="sp-form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" class="sp-form-textarea" placeholder="Any notes for this task..."></textarea>
+                </div>
+            </div>
+            <div class="sp-modal-footer">
+                <button class="sp-btn sp-btn-cancel" id="modalCancelBtn">Cancel</button>
+                <button class="sp-btn sp-btn-primary" id="modalSaveBtn">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="cursor.js"></script>
+    <script src="studyplanner.js"></script>
+</body>
+
+</html>

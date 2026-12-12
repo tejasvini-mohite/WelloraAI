@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelloraAI — Student Activity Tracker</title>
+    <meta name="description" content="Track your daily routine - sleep, study, exercise, meals - and get personalized health tips powered by AI.">
+    <link rel="icon" type="image/png" href="images/favi img.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="activity-tracker.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="at-navbar">
+        <div class="at-nav-container">
+            <a href="index.html" class="at-logo">
+                <span class="at-logo-icon">🧠</span>
+                <span class="at-logo-text">Wellora<span class="at-logo-accent">AI</span></span>
+            </a>
+            <div class="at-nav-links">
+                <a href="index.html" class="at-nav-link">Home</a>
+                <a href="chatbot.html" class="at-nav-link">💬 AI Chat</a>
+                <a href="studyplanner.html" class="at-nav-link">📅 Study Planner</a>
+                <a href="activity-tracker.html" class="at-nav-link active">🏃 Activity Tracker</a>
+            </div>
+            <div class="at-nav-user" id="atNavUser"></div>
+        </div>
+    </nav>
+
+    <main class="at-main">
+        <!-- Hero Section -->
+        <div class="at-hero">
+            <h1>📋 Student Activity Tracker</h1>
+            <p>Track your daily routine and get AI-powered health insights</p>
+        </div>
+
+        <div class="at-grid">
+            <!-- LEFT: Daily Entry Form -->
+            <section class="at-form-section">
+                <div class="at-card">
+                    <div class="at-card-header">
+                        <span class="at-card-icon">✏️</span>
+                        <h2>Today's Routine</h2>
+                        <span class="at-date" id="atDate"></span>
+                    </div>
+
+                    <form id="activityForm" class="at-form">
+                        <!-- Sleep -->
+                        <div class="at-form-group">
+                            <label class="at-label">🌙 Sleep Schedule</label>
+                            <div class="at-time-row">
+                                <div class="at-time-input">
+                                    <span class="at-time-label">Slept at</span>
+                                    <input type="time" id="sleepTime" value="23:00">
+                                </div>
+                                <div class="at-time-input">
+                                    <span class="at-time-label">Woke up at</span>
+                                    <input type="time" id="wakeUpTime" value="07:00">
+                                </div>
+                            </div>
+                            <div class="at-sleep-calc">
+                                Sleep: <strong id="sleepHoursDisplay">8.0 hrs</strong>
+                            </div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="at-form-group">
+                            <label class="at-label">📚 Study Time</label>
+                            <div class="at-slider-wrap">
+                                <input type="range" id="studyHours" min="0" max="12" step="0.5" value="3" class="at-slider">
+                                <span class="at-slider-val" id="studyVal">3 hrs</span>
+                            </div>
+                        </div>
+
+                        <!-- Exercise -->
+                        <div class="at-form-group">
+                            <label class="at-label">🏃 Exercise</label>
+                            <div class="at-slider-wrap">
+                                <input type="range" id="exerciseMinutes" min="0" max="120" step="5" value="30" class="at-slider">
+                                <span class="at-slider-val" id="exerciseVal">30 min</span>
+                            </div>
+                        </div>
+
+                        <!-- Screen Time -->
+                        <div class="at-form-group">
+                            <label class="at-label">📱 Screen Time</label>
+                            <div class="at-slider-wrap">
+                                <input type="range" id="screenTimeHours" min="0" max="16" step="0.5" value="4" class="at-slider">
+                                <span class="at-slider-val" id="screenVal">4 hrs</span>
+                            </div>
+                        </div>
+
+                        <!-- Water -->
+                        <div class="at-form-group">
+                            <label class="at-label">💧 Water Intake</label>
+                            <div class="at-slider-wrap">
+                                <input type="range" id="waterGlasses" min="0" max="15" step="1" value="6" class="at-slider">
+                                <span class="at-slider-val" id="waterVal">6 glasses</span>
+                            </div>
+                        </div>
+
+                        <!-- Meals -->
+                        <div class="at-form-group">
+                            <label class="at-label">🍽️ Meals</label>
+                            <div class="at-meal-row">
+                                <label class="at-meal-check">
+                                    <input type="checkbox" id="mealsBreakfast" checked>
+                                    <span class="at-meal-label">🌅 Breakfast</span>
+                                </label>
+                                <label class="at-meal-check">
+                                    <input type="checkbox" id="mealsLunch" checked>
+                                    <span class="at-meal-label">☀️ Lunch</span>
+                                </label>
+                                <label class="at-meal-check">
+                                    <input type="checkbox" id="mealsDinner" checked>
+                                    <span class="at-meal-label">🌙 Dinner</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Mood & Energy -->
+                        <div class="at-form-group">
+                            <label class="at-label">🎭 How do you feel?</label>
+                            <div class="at-mood-row" id="moodSelector">
+                                <button type="button" class="at-mood-btn" data-mood="great" title="Great">😄</button>
+                                <button type="button" class="at-mood-btn" data-mood="good" title="Good">🙂</button>
+                                <button type="button" class="at-mood-btn selected" data-mood="okay" title="Okay">😐</button>
+                                <button type="button" class="at-mood-btn" data-mood="low" title="Low">😔</button>
+                                <button type="button" class="at-mood-btn" data-mood="bad" title="Bad">😢</button>
+                            </div>
+                        </div>
+
+                        <div class="at-form-group">
+                            <label class="at-label">⚡ Energy Level</label>
+                            <div class="at-slider-wrap">
+                                <input type="range" id="energyLevel" min="1" max="10" step="1" value="5" class="at-slider at-slider-energy">
+                                <span class="at-slider-val" id="energyVal">5 / 10</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="at-submit-btn" id="submitBtn">
+                            <span>📊 Analyze My Routine</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- RIGHT: Results Dashboard -->
+            <section class="at-results-section">
+                <!-- Score Cards -->
+                <div class="at-scores" id="atScores" style="display: none;">
+                    <div class="at-score-card at-score-sleep">
+                        <div class="at-score-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="35" class="at-ring-bg"/>
+                                <circle cx="40" cy="40" r="35" class="at-ring-fill" id="sleepRing"/>
+                            </svg>
+                            <span class="at-score-num" id="sleepScore">0</span>
+                        </div>
+                        <span class="at-score-label">Sleep</span>
+                    </div>
+                    <div class="at-score-card at-score-activity">
+                        <div class="at-score-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="35" class="at-ring-bg"/>
+                                <circle cx="40" cy="40" r="35" class="at-ring-fill" id="activityRing"/>
+                            </svg>
+                            <span class="at-score-num" id="activityScore">0</span>
+                        </div>
+                        <span class="at-score-label">Activity</span>
+                    </div>
+                    <div class="at-score-card at-score-nutrition">
+                        <div class="at-score-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="35" class="at-ring-bg"/>
+                                <circle cx="40" cy="40" r="35" class="at-ring-fill" id="nutritionRing"/>
+                            </svg>
+                            <span class="at-score-num" id="nutritionScore">0</span>
+                        </div>
+                        <span class="at-score-label">Nutrition</span>
+                    </div>
+                    <div class="at-score-card at-score-overall">
+                        <div class="at-score-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="35" class="at-ring-bg"/>
+                                <circle cx="40" cy="40" r="35" class="at-ring-fill" id="overallRing"/>
+                            </svg>
+                            <span class="at-score-num" id="overallScore">0</span>
+                        </div>
+                        <span class="at-score-label">Overall</span>
+                    </div>
+                </div>
+
+                <!-- AI Health Tips -->
+                <div class="at-card at-tips-card" id="atTips" style="display: none;">
+                    <div class="at-card-header">
+                        <span class="at-card-icon">💡</span>
+                        <h2>Personalized Health Tips</h2>
+                    </div>
+                    <div class="at-tips-list" id="tipsList"></div>
+                </div>
+
+                <!-- 7-Day History -->
+                <div class="at-card at-history-card">
+                    <div class="at-card-header">
+                        <span class="at-card-icon">📊</span>
+                        <h2>7-Day History</h2>
+                    </div>
+                    <div class="at-history-chart" id="historyChart">
+                        <p class="at-history-empty">Submit your first entry to start tracking!</p>
+                    </div>
+                </div>
+
+                <!-- Weekly Insights -->
+                <div class="at-card at-weekly-card" id="atWeekly" style="display: none;">
+                    <div class="at-card-header">
+                        <span class="at-card-icon">📈</span>
+                        <h2>Weekly Insights</h2>
+                    </div>
+                    <div class="at-weekly-content" id="weeklyContent"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="lang.js"></script>
+    <script src="activity-tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "watch": [
+    "server.js",
+    "db-config.js",
+    "api/**/*.js",
+    "*.html",
+    "*.css",
+    "*.js"
+  ],
+  "ext": "js,json,html,css",
+  "ignore": [
+    "node_modules/**",
+    ".git/**",
+    "*.db",
+    "*.log"
+  ],
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "delay": "1000",
+  "verbose": true,
+  "events": {
+    "restart": "echo '\n🔄 Server restarting due to file changes...\n'",
+    "start": "echo '\n✅ Server started successfully!\n'"
+  }
+}

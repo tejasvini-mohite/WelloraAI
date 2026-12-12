@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelloraAI — Confidential Mental Wellness Support for Youth</title>
+    <link rel="icon" href="images/favi img.png" type="image/png">
+    <meta name="description" content="An AI-driven confidential mental wellness support platform for youth.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">Wellora<span class="logo-accent">AI</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active" data-i18n="nav_home">Home</a></li>
+                <li><a href="#features" class="nav-link" data-i18n="nav_features">Features</a></li>
+                <li><a href="chatbot.html" class="nav-link chat-link" data-i18n="nav_chat">💬 AI Chat</a></li>
+                <li><a href="#emergency" class="nav-link emergency-link" data-i18n="nav_emergency">🆘 Emergency Help</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="polyglot-slot">
+                    <button class="lang-toggle-btn" onclick="toggleLanguage()"><span class="lang-flag">🌐</span><span data-i18n="lang_toggle">Language</span></button>
+                </div>
+                <div id="navAuthSlot">
+                    <a href="auth.html" class="nav-login-btn">👤 Sign In / Join</a>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div><div class="shape shape-4"></div></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge" data-i18n="hero_badge">🌿 AI-Powered Mental Wellness</span>
+                <h1><span data-i18n="hero_h1_1">Your Safe Space for</span> <span class="gradient-text" data-i18n="hero_h1_2">Mental Wellness</span></h1>
+                <p class="hero-description" data-i18n="hero_desc">A confidential, AI-driven platform designed to provide secure and empathetic emotional support for youth. Break the stigma. Speak freely. Heal gently.</p>
+                <div class="hero-buttons">
+                    <a href="chatbot.html" class="btn btn-primary"><span data-i18n="hero_btn_chat">💬 Start AI Chat</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    <a href="#features" class="btn btn-secondary" data-i18n="hero_btn_features">Features</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-number" data-i18n="hero_stat1_num">24/7</span><span class="stat-label" data-i18n="hero_stat1_label">AI Support</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-number" data-i18n="hero_stat2_num">100%</span><span class="stat-label" data-i18n="hero_stat2_label">Confidential</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-number" data-i18n="hero_stat3_num">Multi</span><span class="stat-label" data-i18n="hero_stat3_label">Lingual</span></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper"><img src="images/indeximg.jpeg" alt="AI Mental Wellness"><div class="hero-image-glow"></div></div>
+                <div class="floating-card card-1"><span class="card-icon">🎤</span><span class="card-text" data-i18n="hero_card1">Voice Enabled</span></div>
+                <div class="floating-card card-2"><span class="card-icon">📊</span><span class="card-text" data-i18n="hero_card2">Mood Tracking</span></div>
+                <div class="floating-card card-3"><span class="card-icon">🛡️</span><span class="card-text" data-i18n="hero_card3">Secure & Private</span></div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator"><span data-i18n="hero_scroll">Scroll to explore</span><div class="scroll-arrow"></div></div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-bg-shapes"><div class="about-shape about-shape-1"></div><div class="about-shape about-shape-2"></div><div class="about-shape about-shape-3"></div><div class="about-shape about-shape-4"></div><div class="about-shape about-shape-5"></div></div>
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="about_tag">About WelloraAI</span>
+                <h2><span data-i18n="about_h2_1">Transforming Mental Wellness with</span> <span class="gradient-text" data-i18n="about_h2_2">Artificial Intelligence</span></h2>
+                <p class="section-subtitle" data-i18n="about_subtitle">Discover how WelloraAI is revolutionizing mental health support for students and young people through empathetic AI technology</p>
+            </div>
+            <div class="about-content-full">
+                <div class="about-card about-card-featured reveal">
+                    <div class="about-card-header"><div class="about-card-icon">🧠</div><h3 data-i18n="about_card1_title">What is WelloraAI?</h3></div>
+                    <p data-i18n="about_card1_text">WelloraAI is an AI-driven, confidential mental wellness platform built specifically for students and young people. It combines advanced Natural Language Processing, real-time sentiment analysis, and voice-enabled interaction to create a safe digital space where you can express yourself freely — without fear of judgment.</p>
+                </div>
+                <div class="about-cards-row reveal">
+                    <div class="about-card">
+                        <div class="about-card-header"><div class="about-card-icon">🔍</div><h3 data-i18n="about_card2_title">The Problem We Solve</h3></div>
+                        <p data-i18n="about_card2_text">Mental health challenges among students have reached crisis levels — 75% of young people suffering never seek help due to stigma, cost, and limited access. Academic pressure, social media comparison, and personal struggles create overwhelming distress.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-header"><div class="about-card-icon">🤖</div><h3 data-i18n="about_card3_title">How AI Chatbot Helps</h3></div>
+                        <p data-i18n="about_card3_text">Our chatbot uses AI-powered intelligence to understand your emotional state in real-time. It detects stress, anxiety, sadness, and crisis signals through every message — responding with personalized guidance, breathing exercises, grounding techniques, and crisis helpline referrals while keeping everything 100% confidential.</p>
+                    </div>
+                </div>
+                <div class="about-stats-row reveal">
+                    <div class="about-stat"><span class="about-stat-number">24/7</span><span class="about-stat-label" data-i18n="about_stat1">Always Available</span></div>
+                    <div class="about-stat-divider"></div>
+                    <div class="about-stat"><span class="about-stat-number">100%</span><span class="about-stat-label" data-i18n="about_stat2">Private & Secure</span></div>
+                    <div class="about-stat-divider"></div>
+                    <div class="about-stat"><span class="about-stat-number">AI</span><span class="about-stat-label" data-i18n="about_stat3">AI-Powered</span></div>
+                    <div class="about-stat-divider"></div>
+                    <div class="about-stat"><span class="about-stat-number">5+</span><span class="about-stat-label" data-i18n="about_stat4">Coping Strategies</span></div>
+                </div>
+                <div class="about-highlights reveal">
+                    <div class="highlight"><span class="highlight-icon">🔒</span><span data-i18n="about_h1_private">100% Private</span></div>
+                    <div class="highlight"><span class="highlight-icon">🎤</span><span data-i18n="about_h1_voice">Voice Enabled</span></div>
+                    <div class="highlight"><span class="highlight-icon">🤖</span><span data-i18n="about_h1_ai">AI-Powered</span></div>
+                    <div class="highlight"><span class="highlight-icon">❤️</span><span data-i18n="about_h1_empathetic">Empathetic</span></div>
+                    <div class="highlight"><span class="highlight-icon">🕐</span><span data-i18n="about_h1_247">24/7 Available</span></div>
+                    <div class="highlight"><span class="highlight-icon">🌍</span><span data-i18n="about_h1_multilingual">Multi-Lingual</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features & Tools Suite (All-In-One Unified Grid) -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="features_tag">Comprehensive Wellness Suite</span>
+                <h2><span data-i18n="features_h2_1">All-In-One Tools for</span> <span class="gradient-text" data-i18n="features_h2_2">Mental Well-Being</span></h2>
+                <p class="section-subtitle" data-i18n="features_subtitle">Click any application to launch your personalized workspace.</p>
+            </div>
+            <div class="features-grid">
+                <!-- 1. AI Chat Companion -->
+                <a href="chatbot.html" class="feature-card feature-large reveal feature-link">
+                    <div class="feature-card-inner">
+                        <div class="feature-icon-wrapper"><span class="feature-icon">💬</span></div>
+                        <h3 data-i18n="f1_title">Polyglot AI Chat Support</h3>
+                        <p data-i18n="f1_desc">24/7 empathetic conversational companion supporting 13+ languages, voice interaction, and real-time emotion detection.</p>
+                        <ul class="feature-advice">
+                            <li data-i18n="f1_tip1">💡 Speak freely: Chat anytime in your mother tongue.</li>
+                            <li data-i18n="f1_tip2">🌙 Night companion: Calms racing thoughts before sleep.</li>
+                            <li data-i18n="f1_tip3">🎙️ Voice Mode: Natural spoken conversations.</li>
+                        </ul>
+                    </div>
+                </a>
+                <!-- 2. Study Planner & Pomodoro -->
+                <a href="studyplanner.html" class="feature-card reveal feature-link">
+                    <div class="feature-card-inner">
+                        <div class="feature-icon-wrapper"><span class="feature-icon">📅</span></div>
+                        <h3 data-i18n="f7_title">Smart Study Planner & Pomodoro</h3>
+                        <p data-i18n="f7_desc">Task scheduling, Pomodoro focus timer with chimes, exam countdowns, and anti-burnout study plans.</p>
+                        <ul class="feature-advice">
+                            <li data-i18n="f7_tip1">💡 Pomodoro power: 25 mins focus, 5 mins refresh.</li>
+                            <li data-i18n="f7_tip2">📋 Priority sorting: Tackle high-impact tasks first.</li>
+                        </ul>
+                    </div>
+                </a>
+                <!-- 3. Holistic Activity Tracker -->
+                <a href="activity-tracker.html" class="feature-card reveal feature-link">
+                    <div class="feature-card-inner">
+                        <div class="feature-icon-wrapper"><span class="feature-icon">🏃</span></div>
+                        <h3 data-i18n="f6_title">Holistic Activity Tracker</h3>
+                        <p data-i18n="f6_desc">Monitor sleep quality, study hours, workout routines, screen balance, and hydration with AI insights.</p>
+                        <ul class="feature-advice">
+                            <li data-i18n="f6_tip1">💡 Sleep priority: Aim for 7-8 hours restful sleep.</li>
+                            <li data-i18n="f6_tip2">🧘 Daily movement: 15 mins of physical activity lifts mood.</li>
+                        </ul>
+                    </div>
+                </a>
+                <!-- 4. Focus Lab & Mindfulness Games -->
+                <a href="feature.html?id=focus-games" class="feature-card reveal feature-link">
+                    <div class="feature-card-inner">
+                        <div class="feature-icon-wrapper"><span class="feature-icon">🧩</span></div>
+                        <h3 data-i18n="f9_title">Focus Lab & Mindfulness Games</h3>
+                        <p data-i18n="f9_desc">Interactive Memory Match, Breath Bubble Guide, Color Stroop, and Reaction Reflex tests to de-stress.</p>
+                        <ul class="feature-advice">
+                            <li data-i18n="f9_tip1">💡 Brain warm-up: 3-min puzzle before study sessions.</li>
+                            <li data-i18n="f9_tip2">🎮 Dopamine reset: Play Stroop game for focus.</li>
+                        </ul>
+                    </div>
+                </a>
+                <!-- 5. Self-Assessment Screening -->
+                <a href="feature.html?id=self-assessment" class="feature-card reveal feature-link">
+                    <div class="feature-card-inner">
+                        <div class="feature-icon-wrapper"><span class="feature-icon">📋</span></div>
+                        <h3 data-i18n="f3_title">Self-Assessment Screening</h3>
+                        <p data-i18n="f3_desc">Confidential 10-question emotional wellness assessment with instant scoring and tailored advice.</p>
+                        <ul class="feature-advice">
+                            <li data-i18n="f3_tip1">💡 Regular audit: Check in once a week.</li>
+                            <li data-i18n="f3_tip2">📈 Progress tracking: Observe positive improvements.</li>
+                        </ul>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="daily-wellness" id="wellness">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="wellness_tag">Daily Wellness</span>
+                <h2><span data-i18n="wellness_h2_1">Today's</span> <span class="gradient-text" data-i18n="wellness_h2_2">Wellness Tip</span></h2>
+                <p class="section-subtitle" data-i18n="wellness_subtitle">A new wellness suggestion every day to support your mental health journey</p>
+            </div>
+            <div class="wellness-card reveal">
+                <div class="wellness-glow"></div>
+                <div class="wellness-icon" id="wellnessIcon">🌿</div>
+                <h3 class="wellness-title" id="wellnessTitle" data-i18n="wellness_loading_title">Loading today's tip...</h3>
+                <p class="wellness-tip" id="wellnessTip" data-i18n="wellness_loading_tip">Fetching your daily wellness suggestion...</p>
+                <div class="wellness-action">
+                    <button class="wellness-action-btn" id="wellnessActionBtn">
+                        <span id="wellnessActionText" data-i18n="wellness_btn">Try it now</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-i18n="benefits_tag">Why Choose Us</span>
+                <h2><span data-i18n="benefits_h2_1">Advantages &</span> <span class="gradient-text" data-i18n="benefits_h2_2">Expected Outcomes</span></h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefits-col">
+                    <h3 class="benefits-title reveal" data-i18n="adv_title">✨ Advantages</h3>
+                    <div class="benefit-item reveal"><div class="benefit-icon">🌱</div><div><h4 data-i18n="adv1_title">Reduces Mental Health Stigma</h4><p data-i18n="adv1_desc">Encourages open conversations about mental health in a safe environment.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">🔒</div><div><h4 data-i18n="adv2_title">Confidential & Anonymous</h4><p data-i18n="adv2_desc">Complete privacy with no personal data sharing without consent.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">🕐</div><div><h4 data-i18n="adv3_title">24/7 Accessibility</h4><p data-i18n="adv3_desc">Round-the-clock AI support whenever you need someone to talk to.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">💰</div><div><h4 data-i18n="adv4_title">Cost-Effective</h4><p data-i18n="adv4_desc">Free or affordable access to mental health resources and tools.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">🚀</div><div><h4 data-i18n="adv5_title">Encourages Early Intervention</h4><p data-i18n="adv5_desc">Identifies stress patterns early and suggests coping strategies.</p></div></div>
+                </div>
+                <div class="benefits-col">
+                    <h3 class="benefits-title reveal" data-i18n="out_title">🎯 Expected Outcomes</h3>
+                    <div class="benefit-item reveal"><div class="benefit-icon">💚</div><div><h4 data-i18n="out1_title">Increased Mental Health Awareness</h4><p data-i18n="out1_desc">More youth understanding and prioritizing their mental well-being.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">🤝</div><div><h4 data-i18n="out2_title">Reduced Hesitation in Seeking Support</h4><p data-i18n="out2_desc">Breaking barriers that prevent youth from asking for help.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">📉</div><div><h4 data-i18n="out3_title">Early Stress Identification</h4><p data-i18n="out3_desc">AI-powered pattern recognition for early detection of mental health concerns.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">💪</div><div><h4 data-i18n="out4_title">Improved Emotional Self-Management</h4><p data-i18n="out4_desc">Tools and techniques for better emotional regulation and coping.</p></div></div>
+                    <div class="benefit-item reveal"><div class="benefit-icon">🌟</div><div><h4 data-i18n="out5_title">Community Well-Being</h4><p data-i18n="out5_desc">Building supportive communities that care about mental wellness.</p></div></div>
+                </div>
+            </div>
+            <div class="community-section reveal">
+                <div class="community-text" style="text-align:center;max-width:900px;margin:0 auto;">
+                    <h2 data-i18n="community_h2">Building a Supportive Community</h2>
+                    <p style="margin-bottom:30px;font-size:1.1rem;color:var(--text-secondary);" data-i18n="community_desc">Our platform fosters a safe, stigma-free community where youth can connect, share experiences, and support each other on their mental wellness journey.</p>
+                    <div class="community-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+                        <div class="comm-feature-card" style="padding:24px;background:rgba(255,255,255,0.5);border-radius:var(--radius-lg);border:1px solid rgba(0,0,0,0.05);text-align:left;">
+                            <div class="comm-icon" style="font-size:2rem;margin-bottom:12px;">👥</div>
+                            <h4 style="margin-bottom:8px;font-size:1.2rem;color:var(--primary-600);" data-i18n="comm1_title">Peer Support</h4>
+                            <p style="font-size:0.95rem;color:var(--text-secondary);line-height:1.6;" data-i18n="comm1_desc">Connect with peers who understand what you're going through. Engage in guided group discussions to share coping strategies and build resilience together.</p>
+                        </div>
+                        <div class="comm-feature-card" style="padding:24px;background:rgba(255,255,255,0.5);border-radius:var(--radius-lg);border:1px solid rgba(0,0,0,0.05);text-align:left;">
+                            <div class="comm-icon" style="font-size:2rem;margin-bottom:12px;">🏫</div>
+                            <h4 style="margin-bottom:8px;font-size:1.2rem;color:var(--primary-600);" data-i18n="comm2_title">Campus Wellness</h4>
+                            <p style="font-size:0.95rem;color:var(--text-secondary);line-height:1.6;" data-i18n="comm2_desc">Access resources specific to your university or college. Stay updated on campus mental health events, counseling availability, and student-led wellness initiatives.</p>
+                        </div>
+                        <div class="comm-feature-card" style="padding:24px;background:rgba(255,255,255,0.5);border-radius:var(--radius-lg);border:1px solid rgba(0,0,0,0.05);text-align:left;">
+                            <div class="comm-icon" style="font-size:2rem;margin-bottom:12px;">🌐</div>
+                            <h4 style="margin-bottom:8px;font-size:1.2rem;color:var(--primary-600);" data-i18n="comm3_title">Online Forums</h4>
+                            <p style="font-size:0.95rem;color:var(--text-secondary);line-height:1.6;" data-i18n="comm3_desc">Participate in anonymous, moderated discussion boards covering topics from exam anxiety and relationship issues to sleep hygiene and career stress.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency" id="emergency">
+        <div class="container">
+            <div class="emergency-content reveal">
+                <div class="emergency-icon-large">🆘</div>
+                <h2 data-i18n="emergency_h2">Need Immediate Help?</h2>
+                <p data-i18n="emergency_desc">If you or someone you know is in crisis, please reach out to these helplines immediately. You are not alone.</p>
+                <div class="helpline-grid">
+                    <div class="helpline-card"><span class="helpline-icon">📞</span><h4 data-i18n="emergency_icall">iCall</h4><p class="helpline-number">9152987821</p><p class="helpline-desc" data-i18n="emergency_icall_hours">Mon-Sat, 8am-10pm</p></div>
+                    <div class="helpline-card emergency-call"><span class="helpline-icon">🚨</span><h4 data-i18n="emergency_num">Emergency</h4><p class="helpline-number">112</p><p class="helpline-desc" data-i18n="emergency_national">National Emergency Number</p></div>
+                    <div style="background:white;" class="helpline-card student-helpline-card"><span class="helpline-icon">🎓</span><h4 data-i18n="emergency_student">Student Helpline</h4><p class="helpline-number">1800-599-0019</p><p class="helpline-desc" data-i18n="emergency_student_desc">Toll-free, 24/7 Student Support</p></div>
+                </div>
+                <p class="emergency-note" data-i18n="emergency_note">💚 Remember: Seeking help is a sign of strength, not weakness.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="nav-logo"><span class="logo-icon">🧠</span><span class="logo-text">Wellora<span class="logo-accent">AI</span></span></a>
+                    <p data-i18n="footer_brand_desc">An AI-Driven Confidential Mental Wellness Support Platform for Youth. Providing accessible, stigma-free mental health support using cutting-edge AI technology.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_quick">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-i18n="footer_home">Home</a></li>
+                        <li><a href="#about" data-i18n="footer_about">About</a></li>
+                        <li><a href="#features" data-i18n="footer_features">Features</a></li>
+                        <li><a href="#emergency" data-i18n="footer_emergency">Emergency Help</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_platform">Platform Pages</h4>
+                    <ul>
+                        <li><a href="chatbot.html" data-i18n="footer_chat">AI Chat Support</a></li>
+                        <li><a href="#" data-i18n="footer_mood">Mood Tracker</a></li>
+                        <li><a href="#" data-i18n="footer_assessment">Self-Assessment</a></li>
+                        <li><a href="#" data-i18n="footer_community">Community Forum</a></li>
+                        <li><a href="auth.html" data-i18n="footer_login">Login / Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4 data-i18n="footer_ethical">Ethical Considerations</h4>
+                    <ul>
+                        <li data-i18n="footer_eth1">🔒 Strict data privacy policies</li>
+                        <li data-i18n="footer_eth2">🚫 No data sharing without consent</li>
+                        <li data-i18n="footer_eth3">🆘 Emergency redirection for crisis</li>
+                        <li data-i18n="footer_eth4">⚖️ Bias-free AI model development</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer_copy">© 2026 WelloraAI — Confidential Mental Wellness Support Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (async function loadWellnessTip() {
+            try {
+                const res = await fetch('/api/wellness/daily');
+                const data = await res.json();
+                if (data.tip) {
+                    document.getElementById('wellnessIcon').textContent = data.tip.icon;
+                    document.getElementById('wellnessTitle').textContent = data.tip.title;
+                    document.getElementById('wellnessTip').textContent = data.tip.tip;
+                    document.getElementById('wellnessActionText').textContent = data.tip.action;
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script src="lang.js"></script>
+    <script src="cursor.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

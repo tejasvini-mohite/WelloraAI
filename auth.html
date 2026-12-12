@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelloraAI — Login / Register</title>
+    <meta name="description"
+        content="Sign in or create an account to access WelloraAI — your confidential mental wellness support companion.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Background Shapes -->
+    <div class="auth-bg">
+        <div class="auth-shape auth-shape-1"></div>
+        <div class="auth-shape auth-shape-2"></div>
+        <div class="auth-shape auth-shape-3"></div>
+        <div class="auth-shape auth-shape-4"></div>
+    </div>
+
+    <!-- Language Toggle -->
+    <div style="position:fixed;top:18px;right:24px;z-index:9999;">
+        <button class="lang-toggle-btn" onclick="toggleLanguage()" style="box-shadow:0 2px 12px rgba(0,0,0,0.12);"><span class="lang-flag">🌐</span><span data-i18n="lang_toggle">हिंदी</span></button>
+    </div>
+
+    <div class="auth-container">
+        <!-- Left Panel - Branding -->
+        <div class="auth-branding">
+            <div class="branding-content">
+                <a href="index.html" class="brand-logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">Wellora<span class="logo-accent">AI</span></span>
+                </a>
+                <h1>Your Safe Space for <span class="gradient-text">Mental Wellness</span></h1>
+                <p>A confidential, AI-driven platform designed to provide secure and empathetic emotional
+                    support for youth.</p>
+
+                <div class="branding-features">
+                    <div class="brand-feature">
+                        <span class="brand-feature-icon">🔒</span>
+                        <div>
+                            <strong>100% Confidential</strong>
+                            <p>Your data is encrypted and never shared</p>
+                        </div>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="brand-feature-icon">🤖</span>
+                        <div>
+                            <strong>AI-Powered Support</strong>
+                            <p>24/7 intelligent emotional companion</p>
+                        </div>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="brand-feature-icon">🎤</span>
+                        <div>
+                            <strong>Voice-Enabled Chat</strong>
+                            <p>Speak or type — your AI companion listens</p>
+                        </div>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="brand-feature-icon">📊</span>
+                        <div>
+                            <strong>Smart Detection</strong>
+                            <p>AI monitors for crisis and guides you to safety</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="branding-image">
+                    <img src="images/indeximg.jpeg" alt="WelloraAI">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Auth Forms -->
+        <div class="auth-forms-panel">
+            <!-- Login Form -->
+            <div class="auth-form-wrapper" id="loginWrapper">
+                <div class="auth-form-header">
+                    <h2>Welcome Back 👋</h2>
+                    <p>Sign in to continue your wellness journey</p>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="loginEmail" placeholder="you@email.com" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="loginPassword" placeholder="Enter your password"
+                                class="form-input" required>
+                            <button type="button" class="toggle-password" data-target="loginPassword">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkbox-custom"></span>
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span>Sign In</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <div class="auth-error" id="loginError" style="display:none"></div>
+                </form>
+
+                <div class="auth-divider">
+                    <span>or explore directly</span>
+                </div>
+
+                <!-- 1-Click Direct Guest Login -->
+                <button type="button" class="btn-guest" id="guestLoginBtn">
+                    <span>✨ Continue as Guest (Direct Access)</span>
+                </button>
+
+                <div class="social-logins" style="margin-top: 12px;">
+                    <button class="social-btn" id="googleLogin">
+                        <span>🌐</span> Google
+                    </button>
+                    <button class="social-btn apple-btn" id="appleLogin">
+                        <span>🍎</span> Apple
+                    </button>
+                </div>
+
+                <div class="auth-switch">
+                    <span>Don't have an account?</span>
+                    <button class="switch-btn" id="showRegister">Create Account</button>
+                </div>
+
+                <div class="auth-delete-account">
+                    <button class="delete-account-link" id="showDeleteAccount">Delete my account</button>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form-wrapper hidden" id="registerWrapper">
+                <div class="auth-form-header">
+                    <h2>Create Account 🌿</h2>
+                    <p>Join WelloraAI for confidential mental wellness support</p>
+                </div>
+
+                <form id="registerForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regName">Full Name</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="regName" placeholder="Your name" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regAge">Age</label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">🎂</span>
+                                <input type="number" id="regAge" placeholder="Age" class="form-input" min="10" max="30"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="regEmail" placeholder="you@email.com" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="regPassword" placeholder="Min 6 characters" class="form-input"
+                                required minlength="6">
+                            <button type="button" class="toggle-password" data-target="regPassword">👁️</button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength"></div>
+                    </div>
+
+                    <div class="form-group parent-info-group">
+                        <label class="parent-label">👨‍👩‍👧 Parent / Guardian Information <span
+                                class="optional-tag">(for emergency alerts)</span></label>
+                        <div class="form-row">
+                            <div class="input-with-icon">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="regParentName" placeholder="Parent/Guardian name"
+                                    class="form-input">
+                            </div>
+                            <div class="input-with-icon">
+                                <span class="input-icon">📱</span>
+                                <input type="tel" id="regParentPhone" placeholder="+91 Phone number" class="form-input">
+                            </div>
+                        </div>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="regParentEmail" placeholder="Parent email (optional)"
+                                class="form-input">
+                        </div>
+                    </div>
+
+                    <label class="checkbox-label terms-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span class="checkbox-custom"></span>
+                        <span>I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a></span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span>Create Account</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <div class="auth-error" id="registerError" style="display:none"></div>
+                </form>
+
+                <div class="auth-switch">
+                    <span>Already have an account?</span>
+                    <button class="switch-btn" id="showLogin">Sign In</button>
+                </div>
+            </div>
+
+            <!-- Delete Account Form -->
+            <div class="auth-form-wrapper hidden" id="deleteAccountWrapper">
+                <div class="auth-form-header">
+                    <h2>Delete Account ⚠️</h2>
+                    <p>This will permanently remove your account and all associated data including chat history.</p>
+                </div>
+
+                <form id="deleteAccountForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="deleteEmail">Email Address</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="deleteEmail" placeholder="your@email.com" class="form-input"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deletePassword">Password</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="deletePassword" placeholder="Confirm your password"
+                                class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="delete-warning">
+                        <span>⚠️</span>
+                        <p>This action is <strong>irreversible</strong>. All your data, chat history, and account
+                            information will be permanently deleted.</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger btn-full">
+                        <span>Permanently Delete Account</span>
+                    </button>
+
+                    <div class="auth-error" id="deleteError" style="display:none"></div>
+                </form>
+
+                <div class="auth-switch">
+                    <span>Changed your mind?</span>
+                    <button class="switch-btn" id="backToLogin">Back to Sign In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="cursor.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

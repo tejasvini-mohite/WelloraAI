@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelloraAI — Interactive Wellness & Focus Lab</title>
+    <meta name="description"
+        content="Interactive mental health screening assessments and focus training games on WelloraAI.">
+    <link rel="icon" href="images/favi img.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .feature-detail-page {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #F4F9F4 0%, #FFFFFF 100%);
+            padding-bottom: 60px;
+        }
+
+        .feature-detail-hero {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 50%, #E3F2FD 100%);
+            padding: 100px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.15);
+        }
+
+        .feature-detail-hero .feature-emoji {
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .feature-detail-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .feature-detail-hero p {
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto 16px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .feature-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-back-btn:hover {
+            color: var(--primary-700);
+            background: #ffffff;
+            transform: translateX(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+        }
+
+        .feature-sections {
+            max-width: 900px;
+            margin: 30px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Games Container ── */
+        .games-container-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(76, 175, 80, 0.15);
+        }
+
+        .games-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .game-tab {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .game-tab:hover {
+            border-color: var(--primary-400);
+            color: var(--primary-700);
+            transform: translateY(-1px);
+        }
+
+        .game-tab.active {
+            background: var(--primary-600);
+            border-color: var(--primary-600);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .game-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .game-panel.active {
+            display: block;
+        }
+
+        .game-area {
+            background: #FAFAFA;
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--gray-200);
+        }
+
+        .game-score-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .game-score-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-700);
+        }
+
+        .game-score-lbl {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .game-msg {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 16px 0;
+        }
+
+        .game-btn {
+            padding: 12px 28px;
+            background: var(--primary-600);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 14px rgba(76, 175, 80, 0.3);
+        }
+
+        .game-btn:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(76, 175, 80, 0.4);
+        }
+
+        /* ── Memory Match ── */
+        #memGrid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 340px;
+            margin: 0 auto 16px;
+        }
+
+        .mem-card {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            background: #2E7D32;
+            color: transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .mem-card.flipped,
+        .mem-card.matched {
+            color: #1B5E20;
+            background: #E8F5E9;
+            transform: rotateY(180deg);
+        }
+
+        .mem-card.matched {
+            background: #C8E6C9;
+            cursor: default;
+        }
+
+        /* ── Breath Bubble Game ── */
+        #breathBubble {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #4CAF50;
+            margin: 16px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            transition: transform 0.05s linear;
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.3);
+        }
+
+        #breathBar {
+            background: #E0E0E0;
+            border-radius: 50px;
+            height: 10px;
+            max-width: 280px;
+            margin: 12px auto;
+            overflow: hidden;
+        }
+
+        #breathBarFill {
+            height: 100%;
+            background: #4CAF50;
+            border-radius: 50px;
+            width: 0%;
+            transition: width 0.05s linear;
+        }
+
+        #breathPhase {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        #breathTimer {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #2E7D32;
+        }
+
+        /* ── Color Stroop Game ── */
+        #colorTarget {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 12px auto;
+            border: 3px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        #colorWord {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        #colorOptions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .color-opt {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-opt:hover {
+            transform: scale(1.06);
+        }
+
+        /* ── Reaction Reflex Game ── */
+        #reflexBox {
+            width: 100%;
+            max-width: 380px;
+            height: 180px;
+            border-radius: 18px;
+            background: #2E7D32;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 16px auto;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.1s ease;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ── SELF-ASSESSMENT SCREENING STYLING ── */
+        .assessment-card-wrap {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(76, 175, 80, 0.15);
+        }
+
+        .assess-progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .assess-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .assess-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #2E7D32);
+            width: 10%;
+            border-radius: 50px;
+            transition: width 0.3s ease;
+        }
+
+        .assess-question-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .assess-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .assess-opt-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            font-family: inherit;
+            text-align: left;
+        }
+
+        .assess-opt-btn:hover {
+            background: var(--primary-50);
+            border-color: var(--primary-400);
+            transform: translateX(4px);
+        }
+
+        .assess-opt-btn.selected {
+            background: #E8F5E9;
+            border-color: #2E7D32;
+            color: #1B5E20;
+        }
+
+        .assess-opt-score {
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: var(--text-secondary);
+        }
+
+        .assess-nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Results Screen */
+        .assess-result-box {
+            text-align: center;
+            padding: 10px 0;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .result-badge {
+            font-size: 3.5rem;
+            margin-bottom: 8px;
+        }
+
+        .result-score-tag {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .result-score-tag.healthy { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+        .result-score-tag.mild { background: #FFF9C4; color: #F57F17; border: 1px solid #FFF59D; }
+        .result-score-tag.moderate { background: #FFE0B2; color: #E65100; border: 1px solid #FFCC80; }
+        .result-score-tag.high { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+
+        .result-advice-card {
+            background: #F9FBF9;
+            border: 1.5px solid var(--primary-100);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .result-advice-card h4 {
+            font-size: 1.05rem;
+            color: #1B5E20;
+            margin-bottom: 8px;
+        }
+
+        .result-advice-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .result-action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+
+<body class="feature-detail-page">
+    <!-- Streamlined Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">Wellora<span class="logo-accent">AI</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#features" class="nav-link">Features & Tools</a></li>
+                <li><a href="chatbot.html" class="nav-link chat-link">💬 AI Chat</a></li>
+                <li><a href="index.html#emergency" class="nav-link emergency-link">🆘 Help</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="polyglot-slot">
+                    <button class="lang-toggle-btn"><span class="lang-flag">🌐</span><span data-i18n="lang_toggle">Language</span></button>
+                </div>
+                <div id="navAuthSlot">
+                    <a href="auth.html" class="nav-login-btn">👤 Sign In / Join</a>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Feature Hero Header -->
+    <section class="feature-detail-hero">
+        <div class="container">
+            <a href="index.html#features" class="feature-back-btn">← Back to WelloraAI</a>
+            <span class="feature-emoji" id="featureEmoji">🧩</span>
+            <h1 id="featureTitle">Interactive Wellness Lab</h1>
+            <p id="featureSubtitle">Engage with live mental health assessments and focus training activities.</p>
+        </div>
+    </section>
+
+    <!-- Main Active Workspace Container -->
+    <div class="feature-sections" id="featureMainContainer">
+        <!-- Injected Dynamically: Focus Games OR Self-Assessment System -->
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 WelloraAI — Confidential Mental Wellness & Productivity Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="lang.js"></script>
+    <script src="cursor.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const featureId = params.get('id') || 'focus-games';
+            const container = document.getElementById('featureMainContainer');
+
+            // Mobile Hamburger
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navLinks.classList.toggle('open');
+                });
+            }
+
+            // Init Navbar Auth
+            initNavAuth();
+
+            if (featureId === 'self-assessment') {
+                // RENDER PURE WORKING SELF-ASSESSMENT SCREENING ENGINE (NO DESCRIPTIVE TEXT BLOCKS)
+                document.title = 'WelloraAI — Self-Assessment Screening';
+                document.getElementById('featureEmoji').textContent = '📋';
+                document.getElementById('featureTitle').textContent = 'Mental Wellness Self-Assessment';
+                document.getElementById('featureSubtitle').textContent = 'Confidential 10-question emotional wellness check. Get instant personalized insights.';
+
+                container.innerHTML = `
+                    <div class="assessment-card-wrap" id="assessmentBox">
+                        <div class="assess-progress-header">
+                            <span id="questionStepLabel">Question 1 of 10</span>
+                            <span id="questionPercentLabel">10%</span>
+                        </div>
+                        <div class="assess-progress-bar">
+                            <div class="assess-progress-fill" id="assessProgressBar" style="width: 10%;"></div>
+                        </div>
+
+                        <div id="assessQuestionContent">
+                            <h3 class="assess-question-title" id="assessQuestionText">Loading question...</h3>
+                            <div class="assess-options-grid" id="assessOptionsGrid"></div>
+                        </div>
+
+                        <div class="assess-nav-row">
+                            <button class="btn btn-outline btn-sm" id="assessPrevBtn" onclick="prevAssessQuestion()" style="visibility:hidden;">← Previous</button>
+                            <span style="font-size:0.8rem; color:var(--text-secondary);">🔒 Confidential & Stored Locally</span>
+                        </div>
+                    </div>
+
+                    <div class="assessment-card-wrap hidden" id="assessmentResultBox">
+                        <div class="assess-result-box" id="resultDetails"></div>
+                    </div>
+                `;
+
+                initSelfAssessment();
+
+            } else {
+                // RENDER PURE WORKING FOCUS GAMES LAB (NO EXTRA TEXT BLOCKS)
+                document.title = 'WelloraAI — Focus Training Games Lab';
+                document.getElementById('featureEmoji').textContent = '🧩';
+                document.getElementById('featureTitle').textContent = 'Focus & Mindfulness Games Lab';
+                document.getElementById('featureSubtitle').textContent = 'Quick cognitive exercises to refresh your attention, lower stress, and boost memory.';
+
+                container.innerHTML = `
+                    <div class="games-container-card">
+                        <div class="games-tabs">
+                            <button class="game-tab active" onclick="switchGame('memory',this)">🃏 Memory Match</button>
+                            <button class="game-tab" onclick="switchGame('breath',this)">🫁 Breath Bubble</button>
+                            <button class="game-tab" onclick="switchGame('color',this)">🎨 Color Stroop</button>
+                            <button class="game-tab" onclick="switchGame('reflex',this)">⚡ Reaction Reflex</button>
+                        </div>
+
+                        <!-- 1. Memory Match Game -->
+                        <div class="game-panel active" id="panel-memory">
+                            <div class="game-area">
+                                <div class="game-score-row">
+                                    <div><div class="game-score-num" id="memMoves">0</div><div class="game-score-lbl">Moves</div></div>
+                                    <div><div class="game-score-num" id="memMatches">0</div><div class="game-score-lbl">Pairs</div></div>
+                                    <div><div class="game-score-num" id="memTime">0s</div><div class="game-score-lbl">Timer</div></div>
+                                </div>
+                                <div id="memGrid"></div>
+                                <p class="game-msg" id="memMsg">Match all soothing symbol pairs to clear your mind 🧠</p>
+                                <button class="game-btn" onclick="initMemory()">▶ Start Game</button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Breath Bubble Game -->
+                        <div class="game-panel" id="panel-breath">
+                            <div class="game-area">
+                                <div class="game-score-row">
+                                    <div><div class="game-score-num" id="breathCycles">0</div><div class="game-score-lbl">Cycles</div></div>
+                                    <div><div class="game-score-num" id="breathScore">0</div><div class="game-score-lbl">Calm Score</div></div>
+                                </div>
+                                <div id="breathPhase">Ready</div>
+                                <div id="breathBubble">🫁</div>
+                                <div id="breathTimer">—</div>
+                                <div id="breathBar"><div id="breathBarFill"></div></div>
+                                <p class="game-msg" id="breathMsg">Inhale as the bubble expands, exhale as it gently shrinks.</p>
+                                <button class="game-btn" id="breathStartBtn" onclick="startBreath()">▶ Start Breathing</button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Color Stroop Game -->
+                        <div class="game-panel" id="panel-color">
+                            <div class="game-area">
+                                <div class="game-score-row">
+                                    <div><div class="game-score-num" id="colorScore">0</div><div class="game-score-lbl">Score</div></div>
+                                    <div><div class="game-score-num" id="colorStreak">0</div><div class="game-score-lbl">Streak</div></div>
+                                    <div><div class="game-score-num" id="colorLives">❤️❤️❤️</div><div class="game-score-lbl">Lives</div></div>
+                                    <div><div class="game-score-num" id="colorTime">30</div><div class="game-score-lbl">Secs</div></div>
+                                </div>
+                                <div id="colorTarget"></div>
+                                <div id="colorWord">?</div>
+                                <div id="colorOptions"></div>
+                                <p class="game-msg" id="colorMsg">Click the COLOR of the ink, not what the text says! 🎨</p>
+                                <button class="game-btn" onclick="startColorGame()">▶ Start Game</button>
+                            </div>
+                        </div>
+
+                        <!-- 4. Reaction Reflex Test -->
+                        <div class="game-panel" id="panel-reflex">
+                            <div class="game-area">
+                                <div class="game-score-row">
+                                    <div><div class="game-score-num" id="reflexBest">-- ms</div><div class="game-score-lbl">Best Speed</div></div>
+                                    <div><div class="game-score-num" id="reflexTries">0 / 5</div><div class="game-score-lbl">Attempts</div></div>
+                                </div>
+                                <div id="reflexBox" onclick="handleReflexClick()">Click to Start</div>
+                                <p class="game-msg" id="reflexMsg">Wait for RED to turn GREEN, then click as fast as possible!</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                initMemory();
+            }
+        });
+
+        // ════════════════════════════════════════════════════════════
+        // 📋 WORKING SELF-ASSESSMENT SYSTEM
+        // ════════════════════════════════════════════════════════════
+        const ASSESSMENT_QUESTIONS = [
+            "1. Over the last 2 weeks, how often have you felt little interest or pleasure in doing things you usually enjoy?",
+            "2. How often have you felt down, depressed, overwhelmed, or hopeless?",
+            "3. Trouble falling or staying asleep, or sleeping too much?",
+            "4. Feeling tired, sluggish, or having low physical/mental energy during study hours?",
+            "5. Poor appetite or overeating when stressed?",
+            "6. Feeling nervous, anxious, on edge, or unable to stop worrying?",
+            "7. Trouble concentrating on things, such as reading, studying, or watching lectures?",
+            "8. Feeling restless, tense, or so fidgety that it's hard to sit still?",
+            "9. Feeling irritable, easily annoyed, or frustrated by small obstacles?",
+            "10. Feeling overwhelmed by academic expectations, deadlines, or future uncertainty?"
+        ];
+
+        const ASSESS_OPTIONS = [
+            { text: "Not at all", points: 0 },
+            { text: "Several days", points: 1 },
+            { text: "More than half the days", points: 2 },
+            { text: "Nearly every day", points: 3 }
+        ];
+
+        let currentQuestionIdx = 0;
+        let assessmentAnswers = new Array(ASSESSMENT_QUESTIONS.length).fill(null);
+
+        function initSelfAssessment() {
+            currentQuestionIdx = 0;
+            assessmentAnswers = new Array(ASSESSMENT_QUESTIONS.length).fill(null);
+            renderAssessQuestion();
+        }
+
+        function renderAssessQuestion() {
+            const total = ASSESSMENT_QUESTIONS.length;
+            const progress = Math.round(((currentQuestionIdx + 1) / total) * 100);
+
+            document.getElementById('questionStepLabel').textContent = `Question ${currentQuestionIdx + 1} of ${total}`;
+            document.getElementById('questionPercentLabel').textContent = `${progress}%`;
+            document.getElementById('assessProgressBar').style.width = `${progress}%`;
+            document.getElementById('assessQuestionText').textContent = ASSESSMENT_QUESTIONS[currentQuestionIdx];
+
+            const prevBtn = document.getElementById('assessPrevBtn');
+            if (prevBtn) {
+                prevBtn.style.visibility = currentQuestionIdx > 0 ? 'visible' : 'hidden';
+            }
+
+            const optionsContainer = document.getElementById('assessOptionsGrid');
+            optionsContainer.innerHTML = '';
+
+            ASSESS_OPTIONS.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'assess-opt-btn';
+                if (assessmentAnswers[currentQuestionIdx] === opt.points) {
+                    btn.classList.add('selected');
+                }
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <span class="assess-opt-score">${opt.points} pts</span>
+                `;
+                btn.onclick = () => selectAssessAnswer(opt.points);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAssessAnswer(points) {
+            assessmentAnswers[currentQuestionIdx] = points;
+
+            if (currentQuestionIdx < ASSESSMENT_QUESTIONS.length - 1) {
+                currentQuestionIdx++;
+                setTimeout(renderAssessQuestion, 150);
+            } else {
+                showAssessmentResults();
+            }
+        }
+
+        function prevAssessQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                renderAssessQuestion();
+            }
+        }
+
+        function showAssessmentResults() {
+            document.getElementById('assessmentBox').classList.add('hidden');
+            const resultBox = document.getElementById('assessmentResultBox');
+            resultBox.classList.remove('hidden');
+
+            const totalScore = assessmentAnswers.reduce((a, b) => a + (b || 0), 0);
+            const maxScore = ASSESSMENT_QUESTIONS.length * 3; // 30
+
+            let category = 'healthy';
+            let title = 'Optimal Resilience & Balance';
+            let emoji = '🌱';
+            let advice = 'Your emotional wellness scores indicate healthy coping mechanisms and balanced mood regulation. Continue your nourishing habits: maintain regular sleep, hydration, and study breaks.';
+
+            if (totalScore >= 20) {
+                category = 'high';
+                title = 'High Stress & Exhaustion';
+                emoji = '🆘';
+                advice = 'You are carrying significant emotional weight and fatigue. It is essential to take a step back, simplify your schedule, engage in grounding breathing exercises, and reach out to a trusted mentor, counselor, or helpline.';
+            } else if (totalScore >= 12) {
+                category = 'moderate';
+                title = 'Moderate Strain / Academic Pressure';
+                emoji = '⚖️';
+                advice = 'You are experiencing notable stress and emotional strain. Try breaking large tasks into 25-minute Pomodoro sessions, practice box breathing before exams, and ensure at least 7 hours of sleep.';
+            } else if (totalScore >= 6) {
+                category = 'mild';
+                title = 'Mild Stress & Tension';
+                emoji = '🌤️';
+                advice = 'You are experiencing mild day-to-day tension. Regular 5-minute mindfulness pauses, physical movement, and discussing your feelings with WelloraAI can keep stress from building up.';
+            }
+
+            // Save result locally
+            try {
+                const history = JSON.parse(localStorage.getItem('wellora_assessment_history') || '[]');
+                history.unshift({ date: new Date().toISOString(), score: totalScore, category, title });
+                localStorage.setItem('wellora_assessment_history', JSON.stringify(history.slice(0, 10)));
+            } catch (e) {}
+
+            document.getElementById('resultDetails').innerHTML = `
+                <div class="result-badge">${emoji}</div>
+                <h2 style="font-size:1.6rem; font-weight:800; margin-bottom:8px;">${title}</h2>
+                <div class="result-score-tag ${category}">Score: ${totalScore} / ${maxScore}</div>
+                
+                <div class="result-advice-card">
+                    <h4>💡 Personalized Wellness Insights:</h4>
+                    <p>${advice}</p>
+                </div>
+
+                <div class="result-action-buttons">
+                    <a href="chatbot.html" class="btn btn-primary">💬 Discuss in WelloraAI Chat</a>
+                    <a href="studyplanner.html" class="btn btn-secondary">📅 Open Study Planner</a>
+                    <button class="btn btn-outline" onclick="restartAssessment()">🔄 Retake Assessment</button>
+                </div>
+            `;
+        }
+
+        function restartAssessment() {
+            document.getElementById('assessmentResultBox').classList.add('hidden');
+            document.getElementById('assessmentBox').classList.remove('hidden');
+            initSelfAssessment();
+        }
+
+        // ════════════════════════════════════════════════════════════
+        // 🎮 WORKING FOCUS GAMES LAB
+        // ════════════════════════════════════════════════════════════
+        function switchGame(id, btn) {
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + id).classList.add('active');
+            btn.classList.add('active');
+            if (id === 'reflex') resetReflexGame();
+        }
+
+        // ── 1. MEMORY MATCH ──
+        const MEM_EMOJIS = ['🌸','🦋','🌈','⭐','🎵','🌊','🍀','🦄'];
+        let memFlipped = [], memLocked = false, memMoveCount = 0, memMatchCount = 0;
+        let memTimerInterval = null, memSeconds = 0;
+
+        function initMemory() {
+            clearInterval(memTimerInterval);
+            memFlipped = []; memLocked = false; memMoveCount = 0; memMatchCount = 0; memSeconds = 0;
+            const movesEl = document.getElementById('memMoves');
+            const matchesEl = document.getElementById('memMatches');
+            const timeEl = document.getElementById('memTime');
+            const msgEl = document.getElementById('memMsg');
+            if (movesEl) movesEl.textContent = '0';
+            if (matchesEl) matchesEl.textContent = '0';
+            if (timeEl) timeEl.textContent = '0s';
+            if (msgEl) msgEl.textContent = 'Find all matching symbol pairs! 🧠';
+
+            const pairs = [...MEM_EMOJIS, ...MEM_EMOJIS].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('memGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            pairs.forEach((emoji, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'mem-card';
+                btn.dataset.emoji = emoji;
+                btn.dataset.idx = i;
+                btn.textContent = emoji;
+                btn.onclick = () => flipCard(btn);
+                grid.appendChild(btn);
+            });
+            memTimerInterval = setInterval(() => {
+                memSeconds++;
+                if (document.getElementById('memTime')) document.getElementById('memTime').textContent = memSeconds + 's';
+            }, 1000);
+        }
+
+        function flipCard(card) {
+            if (memLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            card.classList.add('flipped');
+            memFlipped.push(card);
+            if (memFlipped.length === 2) {
+                memLocked = true;
+                memMoveCount++;
+                document.getElementById('memMoves').textContent = memMoveCount;
+                const [a, b] = memFlipped;
+                if (a.dataset.emoji === b.dataset.emoji) {
+                    a.classList.add('matched'); b.classList.add('matched');
+                    memMatchCount++;
+                    document.getElementById('memMatches').textContent = memMatchCount;
+                    memFlipped = []; memLocked = false;
+                    if (memMatchCount === MEM_EMOJIS.length) {
+                        clearInterval(memTimerInterval);
+                        document.getElementById('memMsg').textContent = `🎉 Congratulations! Solved in ${memMoveCount} moves & ${memSeconds}s!`;
+                    }
+                } else {
+                    setTimeout(() => {
+                        a.classList.remove('flipped'); b.classList.remove('flipped');
+                        memFlipped = []; memLocked = false;
+                    }, 850);
+                }
+            }
+        }
+
+        // ── 2. BREATH BUBBLE ──
+        const BREATH_PATTERN = [
+            { phase: 'Inhale 🌬️', dur: 4, scale: 1.5, color: '#4CAF50' },
+            { phase: 'Hold 🤫',   dur: 4, scale: 1.5, color: '#FFC107' },
+            { phase: 'Exhale 😮‍💨', dur: 6, scale: 0.7, color: '#2196F3' },
+            { phase: 'Rest 🌿',   dur: 2, scale: 1.0, color: '#9C27B0' },
+        ];
+        const BREATH_TARGET = 4;
+        let breathIdx = 0, breathCycleCount = 0, breathScoreVal = 0, breathIval = null;
+
+        function startBreath() {
+            clearInterval(breathIval);
+            breathIdx = 0; breathCycleCount = 0; breathScoreVal = 0;
+            document.getElementById('breathCycles').textContent = '0';
+            document.getElementById('breathScore').textContent = '0';
+            document.getElementById('breathMsg').textContent = 'Follow the gentle rhythm 🫁';
+            document.getElementById('breathStartBtn').textContent = '🔄 Restart';
+            runBreathPhase();
+        }
+
+        function runBreathPhase() {
+            if (breathCycleCount >= BREATH_TARGET) {
+                document.getElementById('breathPhase').textContent = '🎉 Complete!';
+                document.getElementById('breathBubble').textContent = '💚';
+                document.getElementById('breathMsg').textContent = 'Awesome! Your mind is centered and relaxed 🌿';
+                return;
+            }
+            const phase = BREATH_PATTERN[breathIdx];
+            const bubble = document.getElementById('breathBubble');
+            document.getElementById('breathPhase').textContent = phase.phase;
+            document.getElementById('breathTimer').textContent = phase.dur;
+            bubble.style.background = phase.color;
+            document.getElementById('breathBarFill').style.width = '0%';
+            const totalMs = phase.dur * 1000;
+            const start = Date.now();
+            breathIval = setInterval(() => {
+                const progress = Math.min((Date.now() - start) / totalMs, 1);
+                const scale = 1 + (phase.scale - 1) * progress;
+                bubble.style.transform = 'scale(' + scale.toFixed(3) + ')';
+                document.getElementById('breathBarFill').style.width = (progress * 100).toFixed(1) + '%';
+                document.getElementById('breathTimer').textContent = Math.ceil(phase.dur * (1 - progress));
+                if (progress >= 1) {
+                    clearInterval(breathIval);
+                    breathIdx = (breathIdx + 1) % BREATH_PATTERN.length;
+                    if (breathIdx === 0) {
+                        breathCycleCount++;
+                        breathScoreVal += 25;
+                        document.getElementById('breathCycles').textContent = breathCycleCount;
+                        document.getElementById('breathScore').textContent = breathScoreVal;
+                    }
+                    setTimeout(runBreathPhase, 200);
+                }
+            }, 50);
+        }
+
+        // ── 3. COLOR STROOP ──
+        const COLORS = [
+            { name: 'Red',    hex: '#e74c3c' },
+            { name: 'Blue',   hex: '#3498db' },
+            { name: 'Green',  hex: '#2ecc71' },
+            { name: 'Yellow', hex: '#f1c40f' },
+            { name: 'Purple', hex: '#9b59b6' },
+            { name: 'Orange', hex: '#e67e22' },
+        ];
+        let cScore = 0, cStreak = 0, cLives = 3, cTime = 30, cTimerIval = null, cRunning = false, cCorrect = null;
+
+        function startColorGame() {
+            clearInterval(cTimerIval);
+            cScore = 0; cStreak = 0; cLives = 3; cTime = 30; cRunning = true;
+            document.getElementById('colorScore').textContent = '0';
+            document.getElementById('colorStreak').textContent = '0';
+            document.getElementById('colorLives').textContent = '❤️❤️❤️';
+            document.getElementById('colorTime').textContent = '30';
+            document.getElementById('colorMsg').textContent = 'Click the COLOR of the ink! 🎨';
+            cTimerIval = setInterval(() => {
+                cTime--;
+                document.getElementById('colorTime').textContent = cTime;
+                if (cTime <= 0) {
+                    clearInterval(cTimerIval); cRunning = false;
+                    document.getElementById('colorMsg').textContent = `⏰ Time's up! Final score: ${cScore} 🏆`;
+                    document.getElementById('colorOptions').innerHTML = '';
+                }
+            }, 1000);
+            nextColorRound();
+        }
+
+        function nextColorRound() {
+            if (!cRunning) return;
+            const shuffle = [...COLORS].sort(() => Math.random() - 0.5);
+            const word = shuffle[0];
+            cCorrect = shuffle[1];
+            if (word.name === cCorrect.name) cCorrect = shuffle[2] || shuffle[0];
+            document.getElementById('colorTarget').style.background = cCorrect.hex;
+            document.getElementById('colorWord').textContent = word.name.toUpperCase();
+            document.getElementById('colorWord').style.color = cCorrect.hex;
+            const opts = [cCorrect, ...COLORS.filter(c => c.name !== cCorrect.name).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+            const container = document.getElementById('colorOptions');
+            container.innerHTML = '';
+            opts.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'color-opt';
+                btn.textContent = c.name;
+                btn.style.background = c.hex;
+                btn.style.color = '#fff';
+                btn.onclick = () => handleColorPick(c.name === cCorrect.name, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleColorPick(correct, btn) {
+            if (!cRunning) return;
+            document.querySelectorAll('.color-opt').forEach(b => b.onclick = null);
+            if (correct) {
+                cScore += 10 + cStreak * 2; cStreak++;
+                document.getElementById('colorScore').textContent = cScore;
+                document.getElementById('colorStreak').textContent = cStreak;
+                document.getElementById('colorMsg').textContent = cStreak > 2 ? `🔥 Streak x${cStreak}!` : '✅ Correct!';
+                btn.style.outline = '3px solid #4CAF50';
+            } else {
+                cLives--; cStreak = 0;
+                document.getElementById('colorStreak').textContent = '0';
+                document.getElementById('colorLives').textContent = '❤️'.repeat(cLives) || '💔';
+                document.getElementById('colorMsg').textContent = cLives > 0 ? '❌ Wrong! Look at the ink color.' : '💔 Game over!';
+                btn.style.outline = '3px solid #e74c3c';
+                if (cLives <= 0) {
+                    clearInterval(cTimerIval); cRunning = false;
+                    document.getElementById('colorMsg').textContent = `💔 Game over! Score: ${cScore}`;
+                    document.getElementById('colorOptions').innerHTML = '';
+                    return;
+                }
+            }
+            setTimeout(nextColorRound, 700);
+        }
+
+        // ── 4. REACTION REFLEX TEST ──
+        let reflexState = 'idle'; // idle | waiting | ready
+        let reflexStartTime = 0;
+        let reflexTimeout = null;
+        let reflexBestTime = Infinity;
+        let reflexAttempts = 0;
+
+        function resetReflexGame() {
+            clearTimeout(reflexTimeout);
+            reflexState = 'idle';
+            const box = document.getElementById('reflexBox');
+            if (box) {
+                box.style.background = '#2E7D32';
+                box.textContent = 'Click to Start Reflex Test';
+            }
+            document.getElementById('reflexMsg').textContent = 'Wait for RED to turn GREEN, then click as fast as possible!';
+        }
+
+        function handleReflexClick() {
+            const box = document.getElementById('reflexBox');
+            const msg = document.getElementById('reflexMsg');
+
+            if (reflexState === 'idle') {
+                reflexState = 'waiting';
+                box.style.background = '#C62828';
+                box.textContent = 'Wait for GREEN...';
+                msg.textContent = 'Hold on... wait for it!';
+                const delay = Math.floor(Math.random() * 2500) + 1500;
+                reflexTimeout = setTimeout(() => {
+                    reflexState = 'ready';
+                    reflexStartTime = Date.now();
+                    box.style.background = '#00C853';
+                    box.textContent = 'CLICK NOW! ⚡';
+                    msg.textContent = 'Tap tap tap!';
+                }, delay);
+            } else if (reflexState === 'waiting') {
+                clearTimeout(reflexTimeout);
+                reflexState = 'idle';
+                box.style.background = '#E65100';
+                box.textContent = 'Too early! Click to try again.';
+                msg.textContent = 'Oops! You clicked before it turned green.';
+            } else if (reflexState === 'ready') {
+                const reactionTime = Date.now() - reflexStartTime;
+                reflexState = 'idle';
+                reflexAttempts++;
+                if (reactionTime < reflexBestTime) reflexBestTime = reactionTime;
+
+                document.getElementById('reflexBest').textContent = `${reflexBestTime} ms`;
+                document.getElementById('reflexTries').textContent = `${reflexAttempts} / 5`;
+
+                box.style.background = '#1565C0';
+                box.textContent = `${reactionTime} ms! Click to try again`;
+                msg.textContent = reactionTime < 250 ? '⚡ Lightning fast reflexes!' : (reactionTime < 350 ? '👍 Great reaction time!' : 'Keep practicing to sharpen focus!');
+            }
+        }
+
+        function initNavAuth() {
+            const slot = document.getElementById('navAuthSlot');
+            if (!slot) return;
+
+            let currentUser = null;
+            try {
+                const stored = localStorage.getItem('wellora_user') || localStorage.getItem('mindcare_user');
+                if (stored && stored !== 'undefined') {
+                    currentUser = JSON.parse(stored);
+                }
+            } catch (e) {}
+
+            if (currentUser && currentUser.name) {
+                const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'U';
+                slot.innerHTML = `
+                    <div class="nav-user-dropdown" id="navUserDropdown">
+                        <button class="nav-user-pill" id="navUserPill" type="button" title="Account Menu">
+                            <span class="nav-user-avatar">${initials}</span>
+                            <span>${currentUser.name.split(' ')[0]}</span>
+                            <span style="font-size:0.65rem;">▼</span>
+                        </button>
+                        <div class="nav-user-menu" id="navUserMenu">
+                            <div style="padding:8px 14px 4px; font-size:0.78rem; color:var(--text-secondary);">
+                                Signed in as<br><strong style="color:var(--text-primary); font-size:0.86rem;">${currentUser.name}</strong>
+                            </div>
+                            <div class="menu-divider"></div>
+                            <a href="chatbot.html">💬 AI Chat Companion</a>
+                            <a href="studyplanner.html">📅 Study Planner & Pomodoro</a>
+                            <a href="activity-tracker.html">🏃 Activity Tracker</a>
+                            <a href="feature.html?id=self-assessment">📋 Self-Assessment</a>
+                            <div class="menu-divider"></div>
+                            <a href="auth.html">🔄 Switch Account</a>
+                            <button type="button" class="logout-btn" id="navLogoutBtn">🚪 Sign Out</button>
+                        </div>
+                    </div>
+                `;
+
+                const pill = document.getElementById('navUserPill');
+                const menu = document.getElementById('navUserMenu');
+                const logoutBtn = document.getElementById('navLogoutBtn');
+
+                if (pill && menu) {
+                    pill.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        menu.classList.toggle('open');
+                    });
+                    document.addEventListener('click', () => {
+                        menu.classList.remove('open');
+                    });
+                }
+
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', () => {
+                        localStorage.removeItem('wellora_user');
+                        localStorage.removeItem('mindcare_user');
+                        window.location.reload();
+                    });
+                }
+            } else {
+                slot.innerHTML = `<a href="auth.html" class="nav-login-btn">👤 Sign In / Join</a>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

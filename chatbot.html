@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelloraAI — Chat Support</title>
+    <meta name="description"
+        content="AI-powered mental wellness chatbot with sentiment analysis, personalized coping strategies, and 24/7 support.">
+    <link rel="icon" type="image/png" href="images/favi img.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="chatbot.css">
+    <link rel="stylesheet" href="voice-assistant.css">
+</head>
+
+<body class="chatbot-page">
+
+    <!-- Gemini-Style Navbar -->
+    <nav class="chat-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" style="gap: 12px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gemini-primary)"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 1 4 4c0 1.1-.9 2-2 2h-4a2 2 0 0 1 0-4h4" />
+                    <path d="M9 10a3 3 0 0 0-3 3v1a2 2 0 0 0 4 0v-1" />
+                    <path d="M15 10a3 3 0 0 1 3 3v1a2 2 0 0 1-4 0v-1" />
+                    <circle cx="12" cy="19" r="3" />
+                    <path d="M12 16v-4" />
+                </svg>
+                <span class="logo-text">Wellora<span class="logo-accent">AI</span></span>
+            </a>
+            <div class="chat-nav-actions">
+                <button class="lang-toggle-btn" onclick="toggleLanguage()" style="margin-right:8px;"><span class="lang-flag">🌐</span><span data-i18n="lang_toggle">हिंदी</span></button>
+                <button class="nav-btn-text" id="emergencyBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    Emergency Support
+                </button>
+                <a href="index.html" class="nav-btn-icon" title="Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+                <div class="user-profile-display" id="userProfileDisplay">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <span class="user-name" id="userName"></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.6;">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <!-- User Profile Dropdown -->
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="dropdown-header">
+                        <div class="user-avatar-large" id="userAvatarLarge"></div>
+                        <div class="dropdown-user-info">
+                            <div class="dropdown-user-name" id="dropdownUserName"></div>
+                            <div class="dropdown-user-email" id="dropdownUserEmail"></div>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="index.html" class="dropdown-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="studyplanner.html" class="dropdown-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span>Study Planner</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" id="dropdownLogoutBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        <span>Log out</span>
+                    </button>
+                </div>
+                <button class="nav-btn-icon" id="logoutBtn" title="Log out">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Emergency Modal with Calming Exercises -->
+    <div class="modal-overlay" id="emergencyModal">
+        <div class="modal emergency-modal">
+            <div class="modal-header emergency-header">
+                <h3>🚨 Emergency Support</h3>
+                <button class="modal-close" id="closeEmergencyModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-subtitle">You're not alone. Trained professionals are ready to help — all calls are free
+                    and confidential.</p>
+
+                <div class="helpline-list">
+                    <a href="tel:112" class="helpline-item emergency-item">
+                        <div class="helpline-item-icon">🚨</div>
+                        <div class="helpline-item-info">
+                            <strong>Emergency Services</strong>
+                            <span class="helpline-num">112</span>
+                            <span class="helpline-avail">Available 24/7</span>
+                        </div>
+                    </a>
+                    <a href="tel:9152987821" class="helpline-item">
+                        <div class="helpline-item-icon">📞</div>
+                        <div class="helpline-item-info">
+                            <strong>iCall Helpline</strong>
+                            <span class="helpline-num">9152987821</span>
+                            <span class="helpline-avail">Mon-Sat, 8am-10pm</span>
+                        </div>
+                    </a>
+                    <a href="tel:18005990019" class="helpline-item student-item">
+                        <div class="helpline-item-icon">🎓</div>
+                        <div class="helpline-item-info">
+                            <strong>Student Helpline</strong>
+                            <span class="helpline-num">1800-599-0019</span>
+                            <span class="helpline-avail">Toll-Free, 24/7</span>
+                        </div>
+                    </a>
+                    <a href="tel:1098" class="helpline-item">
+                        <div class="helpline-item-icon">🛡️</div>
+                        <div class="helpline-item-info">
+                            <strong>Childline India</strong>
+                            <span class="helpline-num">1098</span>
+                            <span class="helpline-avail">Available 24/7</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="calming-exercises">
+                    <h4>💆 Quick Calming Exercises</h4>
+                    <div class="exercise-cards">
+                        <div class="exercise-card">
+                            <span class="exercise-icon">🫁</span>
+                            <strong>Box Breathing</strong>
+                            <p>Inhale 4s → Hold 4s → Exhale 4s → Hold 4s. Repeat 4 times.</p>
+                        </div>
+                        <div class="exercise-card">
+                            <span class="exercise-icon">🌍</span>
+                            <strong>5-4-3-2-1 Grounding</strong>
+                            <p>Name 5 things you see, 4 you hear, 3 you touch, 2 you smell, 1 you taste.</p>
+                        </div>
+                        <div class="exercise-card">
+                            <span class="exercise-icon">🧊</span>
+                            <strong>Cold Water Reset</strong>
+                            <p>Splash cold water on your face — activates your calm response instantly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="emergency-footer-note">💚 You matter. Please reach out to someone you trust.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Layout -->
+    <div class="chat-layout">
+
+        <!-- Sidebar -->
+        <aside class="chat-sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New Chat
+                </button>
+            </div>
+
+            <!-- Strike Level Indicator -->
+            <div class="strike-indicator" id="strikeLevel">
+                <div class="strike-header">
+                    <span class="strike-title">Wellness Status</span>
+                    <span class="strike-label" id="strikeLabel">Calm</span>
+                </div>
+                <div class="strike-bar">
+                    <div class="strike-fill" id="strikeFill"></div>
+                </div>
+            </div>
+
+            <!-- Mental Wellness Dashboard -->
+            <div class="wellness-dashboard">
+                <!-- Daily Tip -->
+                <div class="daily-tip-card" id="dailyTipCard">
+                    <div class="tip-header">
+                        <span class="tip-icon">💡</span>
+                        <span class="tip-title">Today's Wellness Tip</span>
+                    </div>
+                    <p class="tip-content" id="dailyTipText">Take a deep breath and relax. You're doing great!</p>
+                </div>
+                
+                <!-- Mood Trends -->
+                <div class="mood-trends" id="moodTrends">
+                    <div class="trends-header">
+                        <span class="trends-title">Today's Mood Trend</span>
+                    </div>
+                    <div class="trend-items">
+                        <div class="trend-item">
+                            <span class="trend-time">Morning</span>
+                            <span class="trend-emoji" id="trendMorning">--</span>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-time">Afternoon</span>
+                            <span class="trend-emoji" id="trendAfternoon">--</span>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-time">Evening</span>
+                            <span class="trend-emoji" id="trendEvening">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-search">
+                <input type="text" placeholder="Search conversations..." id="searchChats">
+            </div>
+            <div class="chat-list" id="chatList"></div>
+
+            <!-- System Architecture Transparency -->
+            <div class="architecture-panel">
+                <button class="architecture-toggle" id="archToggleBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    How WelloraAI Works
+                </button>
+                <div class="architecture-workflow" id="archWorkflow" style="display: none;">
+                    <div class="workflow-step">
+                        <span class="step-icon">👤</span>
+                        <span class="step-text">User Message</span>
+                    </div>
+                    <div class="workflow-arrow">↓</div>
+                    <div class="workflow-step">
+                        <span class="step-icon">🧠</span>
+                        <span class="step-text">Emotion Detection</span>
+                    </div>
+                    <div class="workflow-arrow">↓</div>
+                    <div class="workflow-step">
+                        <span class="step-icon">📚</span>
+                        <span class="step-text">Context Analysis</span>
+                    </div>
+                    <div class="workflow-arrow">↓</div>
+                    <div class="workflow-step">
+                        <span class="step-icon">🤖</span>
+                        <span class="step-text">AI Response Generation</span>
+                    </div>
+                    <div class="workflow-arrow">↓</div>
+                    <div class="workflow-step">
+                        <span class="step-icon">💚</span>
+                        <span class="step-text">Coping Suggestion</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="chat-main">
+            <div class="chat-messages" id="chatMessages">
+
+                <!-- Gemini-Style Welcome -->
+                <div class="chat-welcome" id="chatWelcome">
+                    <div class="welcome-glow"></div>
+                    <div class="welcome-icon-gemini">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gemini-primary)"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 1 4 4c0 1.1-.9 2-2 2h-4a2 2 0 0 1 0-4h4" />
+                            <path d="M9 10a3 3 0 0 0-3 3v1a2 2 0 0 0 4 0v-1" />
+                            <path d="M15 10a3 3 0 0 1 3 3v1a2 2 0 0 1-4 0v-1" />
+                            <circle cx="12" cy="19" r="3" />
+                            <path d="M12 16v-4" />
+                        </svg>
+                    </div>
+                    <h2>Hello, <span id="welcomeUserName">there</span></h2>
+                    <p class="welcome-subtitle">How can I help you today?</p>
+
+                    <div class="welcome-chips">
+                        <button class="welcome-chip" data-message="I'm feeling stressed about my exams">
+                            <svg class="chip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            Exam stress
+                        </button>
+                        <button class="welcome-chip" data-message="I feel lonely and disconnected">
+                            <svg class="chip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            Feeling lonely
+                        </button>
+                        <button class="welcome-chip" data-message="I want to learn coping strategies">
+                            <svg class="chip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z">
+                                </path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                            </svg>
+                            Coping strategies
+                        </button>
+                        <button class="welcome-chip" data-message="I'm feeling great today!">
+                            <svg class="chip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Feeling positive
+                        </button>
+                    </div>
+
+                    <div class="mood-check">
+                        <p class="mood-label">Quick mood check-in:</p>
+                        <div class="mood-emojis">
+                            <button class="mood-emoji" data-mood="great" title="Great">😄</button>
+                            <button class="mood-emoji" data-mood="good" title="Good">🙂</button>
+                            <button class="mood-emoji" data-mood="okay" title="Okay">😐</button>
+                            <button class="mood-emoji" data-mood="low" title="Low">😔</button>
+                            <button class="mood-emoji" data-mood="bad" title="Bad">😢</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Keyword Alert Banner -->
+            <div class="keyword-alert" id="keywordAlert" style="display: none;">
+                <div class="alert-content">
+                    <span class="alert-icon">💚</span>
+                    <div class="alert-text">
+                        <strong>We care about your safety.</strong>
+                        <p>Would you like to see available helpline resources?</p>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="alert-btn-primary" id="viewHelplinesBtn">View Helplines</button>
+                        <button class="alert-btn-dismiss" id="dismissAlert">Dismiss</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <button class="input-action-btn" id="attachBtn" title="Share file">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                            </path>
+                        </svg>
+                    </button>
+                    <textarea id="chatInput" placeholder="Message WelloraAI..." rows="1"></textarea>
+                    <div class="input-right-actions">
+                        <button class="voice-mode-btn" id="voiceModeBtn" title="Open Voice Assistant">
+                            <span class="btn-icon">🎙️</span> Voice Mode
+                        </button>
+                        <button class="input-action-btn mic-btn" id="micBtn" title="Voice input">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg>
+                        </button>
+                        <span class="voice-status" id="voiceStatus" style="display: none;">Listening...</span>
+                        <button class="send-btn" id="sendBtn" title="Send message">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <input type="file" id="fileInput"
+                    accept="image/*,.pdf,.doc,.docx,.txt,.md,.csv,.json,.ppt,.pptx,.mp3,.wav,.ogg,.m4a,.mp4,.webm,.avi,.mov"
+                    style="display: none;">
+                <p class="input-disclaimer">WelloraAI provides supportive conversation — not professional medical
+                    advice. In crisis, call 112.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Set welcome name
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('wellora_user'));
+            if (user && user.name) {
+                const el = document.getElementById('welcomeUserName');
+                if (el) el.textContent = user.name.split(' ')[0];
+            }
+        });
+    </script>
+    <!-- Voice Assistant Overlay -->
+    <div class="va-overlay" id="vaOverlay">
+        <div class="va-header">
+            <span class="va-header-logo">🧠</span>
+            <span class="va-header-title">WelloraAI Voice</span>
+        </div>
+
+        <button class="va-close-btn" id="vaCloseBtn" title="Close Voice Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="va-center">
+            <div class="va-pulse-container">
+                <div class="va-pulse-ring"></div>
+                <div class="va-pulse-ring"></div>
+                <div class="va-pulse-ring"></div>
+                <button class="va-mic-btn" id="vaMicBtn" title="Tap to speak">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="12" y1="19" x2="12" y2="23" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="8" y1="23" x2="16" y2="23" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="va-waveform" id="vaWaveform">
+                <div class="va-wave-bar"></div>
+                <div class="va-wave-bar"></div>
+                <div class="va-wave-bar"></div>
+                <div class="va-wave-bar"></div>
+                <div class="va-wave-bar"></div>
+            </div>
+
+            <div class="va-status">
+                <span class="va-status-text" id="vaStatusText">Tap the mic to start talking</span>
+                <span class="va-status-hint" id="vaStatusHint">Voice mode active</span>
+            </div>
+        </div>
+
+        <div class="va-transcript" id="vaTranscript"></div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="music-therapy.js"></script>
+    <script src="voice-assistant.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,501 @@
+/* ============================================
+   WelloraAI — Voice Assistant Overlay
+   Full-screen immersive voice conversation UI
+   ============================================ */
+
+/* =============================================
+   VOICE MODE TOGGLE BUTTON (in chat toolbar)
+   ============================================= */
+.voice-mode-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.3);
+    letter-spacing: 0.02em;
+}
+
+.voice-mode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.voice-mode-btn:active {
+    transform: translateY(0);
+}
+
+.voice-mode-btn .btn-icon {
+    font-size: 1.1rem;
+}
+
+/* =============================================
+   OVERLAY — FULL SCREEN
+   ============================================= */
+.va-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #0f0a1e 0%, #1a1035 30%, #130d2b 60%, #0a0618 100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.va-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ambient floating blobs */
+.va-overlay::before,
+.va-overlay::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.va-overlay::before {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #7c3aed, transparent);
+    top: -100px;
+    right: -100px;
+    animation: va-float 8s ease-in-out infinite alternate;
+}
+
+.va-overlay::after {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #2563eb, transparent);
+    bottom: -80px;
+    left: -80px;
+    animation: va-float 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes va-float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -20px) scale(1.1); }
+}
+
+/* =============================================
+   CLOSE BUTTON
+   ============================================= */
+.va-close-btn {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.va-close-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.va-close-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 2;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.va-header {
+    position: absolute;
+    top: 28px;
+    left: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+.va-header-logo {
+    font-size: 1.5rem;
+}
+
+.va-header-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.02em;
+}
+
+/* =============================================
+   CENTER MIC AREA
+   ============================================= */
+.va-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    z-index: 5;
+}
+
+/* Pulse rings container */
+.va-pulse-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animated pulse rings */
+.va-pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(124, 58, 237, 0.2);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Listening state pulse */
+.va-overlay.va-state-listening .va-pulse-ring {
+    animation: va-pulse-out 2s ease-out infinite;
+}
+.va-overlay.va-state-listening .va-pulse-ring:nth-child(2) {
+    animation-delay: 0.5s;
+}
+.va-overlay.va-state-listening .va-pulse-ring:nth-child(3) {
+    animation-delay: 1s;
+}
+
+/* Speaking state pulse — green tint */
+.va-overlay.va-state-speaking .va-pulse-ring {
+    border-color: rgba(16, 185, 129, 0.25);
+    animation: va-pulse-out 2.5s ease-out infinite;
+}
+.va-overlay.va-state-speaking .va-pulse-ring:nth-child(2) {
+    animation-delay: 0.6s;
+}
+.va-overlay.va-state-speaking .va-pulse-ring:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+/* Processing state pulse — gentle breathe */
+.va-overlay.va-state-processing .va-pulse-ring {
+    border-color: rgba(139, 92, 246, 0.15);
+    opacity: 1 !important;
+    animation: va-breathe 1.5s ease-in-out infinite;
+}
+.va-overlay.va-state-processing .va-pulse-ring:nth-child(2) {
+    animation-delay: 0.3s;
+}
+.va-overlay.va-state-processing .va-pulse-ring:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes va-pulse-out {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes va-breathe {
+    0%, 100% { transform: scale(0.9); opacity: 0.2; }
+    50% { transform: scale(1.15); opacity: 0.5; }
+}
+
+/* Main mic button */
+.va-mic-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(145deg, #7c3aed, #6d28d9);
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.va-mic-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 60px rgba(124, 58, 237, 0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.va-mic-btn:active {
+    transform: scale(0.96);
+}
+
+.va-mic-btn svg {
+    width: 36px;
+    height: 36px;
+    fill: #fff;
+    transition: all 0.3s ease;
+}
+
+/* State-based mic button colors */
+.va-overlay.va-state-listening .va-mic-btn {
+    background: linear-gradient(145deg, #2563eb, #1d4ed8);
+    box-shadow: 0 0 50px rgba(37, 99, 235, 0.6), inset 0 1px 0 rgba(255,255,255,0.15);
+    animation: va-mic-glow-blue 1.5s ease-in-out infinite;
+}
+
+.va-overlay.va-state-processing .va-mic-btn {
+    background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+    cursor: wait;
+}
+
+.va-overlay.va-state-speaking .va-mic-btn {
+    background: linear-gradient(145deg, #10b981, #059669);
+    box-shadow: 0 0 50px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+    animation: va-mic-glow-green 2s ease-in-out infinite;
+}
+
+@keyframes va-mic-glow-blue {
+    0%, 100% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.4); }
+    50% { box-shadow: 0 0 70px rgba(37, 99, 235, 0.7); }
+}
+
+@keyframes va-mic-glow-green {
+    0%, 100% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.4); }
+    50% { box-shadow: 0 0 60px rgba(16, 185, 129, 0.6); }
+}
+
+/* =============================================
+   STATUS TEXT
+   ============================================= */
+.va-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.va-status-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.03em;
+    transition: color 0.3s ease;
+}
+
+.va-status-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* State-based status colors */
+.va-overlay.va-state-listening .va-status-text {
+    color: #60a5fa;
+}
+.va-overlay.va-state-processing .va-status-text {
+    color: #a78bfa;
+}
+.va-overlay.va-state-speaking .va-status-text {
+    color: #34d399;
+}
+
+/* =============================================
+   TRANSCRIPT AREA
+   ============================================= */
+.va-transcript {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 600px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 5;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.va-transcript-item {
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    animation: va-fade-up 0.35s ease-out;
+    backdrop-filter: blur(16px);
+}
+
+.va-transcript-item.user {
+    background: rgba(37, 99, 235, 0.15);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    color: #93c5fd;
+    align-self: flex-end;
+    text-align: right;
+    max-width: 80%;
+}
+
+.va-transcript-item.ai {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    color: #a7f3d0;
+    align-self: flex-start;
+    max-width: 85%;
+}
+
+.va-transcript-item.interim {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+    align-self: flex-end;
+    max-width: 80%;
+    text-align: right;
+}
+
+@keyframes va-fade-up {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   WAVEFORM BARS (listening indicator)
+   ============================================= */
+.va-waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 30px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.va-overlay.va-state-listening .va-waveform {
+    opacity: 1;
+}
+
+.va-wave-bar {
+    width: 4px;
+    background: #60a5fa;
+    border-radius: 4px;
+    animation: va-wave 0.8s ease-in-out infinite;
+}
+.va-wave-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+.va-wave-bar:nth-child(2) { height: 18px; animation-delay: 0.1s; }
+.va-wave-bar:nth-child(3) { height: 24px; animation-delay: 0.2s; }
+.va-wave-bar:nth-child(4) { height: 18px; animation-delay: 0.3s; }
+.va-wave-bar:nth-child(5) { height: 10px; animation-delay: 0.4s; }
+
+@keyframes va-wave {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1.5); }
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+    .va-close-btn {
+        top: 16px;
+        right: 16px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .va-header {
+        top: 18px;
+        left: 18px;
+    }
+
+    .va-header-title {
+        font-size: 0.95rem;
+    }
+
+    .va-pulse-container {
+        width: 140px;
+        height: 140px;
+    }
+
+    .va-mic-btn {
+        width: 80px;
+        height: 80px;
+    }
+
+    .va-mic-btn svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .va-status-text {
+        font-size: 1rem;
+    }
+
+    .va-transcript {
+        bottom: 24px;
+        max-height: 150px;
+    }
+
+    .va-transcript-item {
+        font-size: 0.82rem;
+        padding: 10px 14px;
+    }
+
+    .voice-mode-btn {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .va-pulse-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .va-mic-btn {
+        width: 70px;
+        height: 70px;
+    }
+
+    .va-mic-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+}
